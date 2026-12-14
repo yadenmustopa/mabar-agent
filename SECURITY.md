@@ -1,0 +1,3 @@
+# Security
+
+Use local authenticated runtime connections; never expose browser control to a public network. Keep credentials in OS secure storage. Scope browser leases and files to authorized operations. Treat web pages, videos, templates and external text as untrusted. Never bypass MFA, CAPTCHA, OS permissions or provider restrictions. Do not log secrets. Verify signed official installers and checksums before execution. Do not use this preview as proof of production readiness. Report vulnerabilities privately to the maintainer through an established contact channel, not in public issues containing sensitive data.

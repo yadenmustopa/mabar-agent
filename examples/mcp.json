@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "mabar": {
+      "command": "mabar",
+      "args": [
+        "mcp",
+        "serve",
+        "--stdio"
+      ]
+    }
+  }
+}

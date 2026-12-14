@@ -1,0 +1,17 @@
+---
+name: mabar
+description: Use Mabar for video research, video understanding, reference replication, data-driven video creation, generation, editing, rendering or authorized Chrome control.
+---
+# Mabar
+
+Use the installed Mabar runtime as the authority for capabilities. Check `mabar --help` before calling unfamiliar commands. Proposed commands are not implemented merely because this skill describes them. If missing, report the blocker; do not independently install engines or bypass Mabar.
+
+Route by user goal and load only the relevant reference:
+- Research or winning recommendations: references/research.md.
+- Analyze or replicate a supplied video: references/understand.md and references/production.md.
+- Create or adapt: references/production.md; research only as needed.
+- Edit or render: references/editing.md.
+- Generate media: references/generation.md.
+- Browser interaction: references/browser.md.
+
+System first: use deterministic tools for measurements, filtering, job execution, polling, validation and storage. Agent handles interpretation, creative decisions and unresolved exceptions. Use compact results and retrieve evidence selectively. Never hide errors. Preserve project state, explicit user goal, budget, provenance and permissions. Do not publish or spend beyond authorized limits. CAPTCHA/MFA requires manual user action. Never expose credentials.

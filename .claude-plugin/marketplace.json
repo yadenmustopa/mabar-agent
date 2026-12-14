@@ -1,0 +1,14 @@
+{
+  "name": "mabar",
+  "owner": {
+    "name": "Mabar"
+  },
+  "plugins": [
+    {
+      "name": "mabar",
+      "source": "./plugins/mabar",
+      "description": "Mabar video research, production, editing and browser workflows. Requires the Mabar runtime.",
+      "version": "0.1.0"
+    }
+  ]
+}

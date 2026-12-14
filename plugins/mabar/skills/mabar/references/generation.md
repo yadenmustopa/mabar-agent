@@ -1,0 +1,3 @@
+# Generation
+
+Existing Mabar CLI is primary; Chrome fallback only after confirmed integration failure. Reconcile unknown submissions before retrying. Mabar project is independent of Flow account; select authorized eligible accounts under provider rules and user budget. Do not switch accounts to evade restrictions or verification. Save every attempt, account, provider project, input and output provenance. Download validated assets to Mabar storage for portability. Preserve user-uploaded product identity evidence; generated derivatives are not proof. Batch independent jobs through system if supported.
