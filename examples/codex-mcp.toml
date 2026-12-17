@@ -1,0 +1,4 @@
+# Opt-in example only. Merge this entry after verifying the installed runtime.
+[mcp_servers.mabar-browser]
+command = "mabar-agent"
+args = ["mcp", "serve"]

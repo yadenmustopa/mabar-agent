@@ -1,11 +1,76 @@
-# Setup
+# Setup (integration preview)
 
-1. Inspect OS, local agent version and whether `mabar` is on PATH. Run the read-only doctor script. Cloud-only agents cannot control a local desktop without an explicitly supported connection.
-2. If Mabar is missing, stop runtime setup and request the official signed installer from the maintainer. No verified distribution endpoint exists in this preview. Do not substitute upstream engines for Mabar.
-3. Install only the requested plugin using README instructions. Check existing marketplace entries first; avoid duplicate registrations. Preserve all unrelated settings.
-4. Use Mabar's own login UI or a documented CLI login if available. User completes authentication and security verification.
-5. MCP is intentionally not automatically enabled in the preview. `examples/mcp.json` is a proposed configuration, not a registered server. Only after the installed runtime documents `mabar mcp serve --stdio` and the user approves browser access, use the agent's official MCP registration mechanism. Do not enable both plugin-bundled and manual MCP entries for the same service.
-6. Verify plugin discovery, a harmless CLI command, MCP handshake and a read-only browser operation on an authorized tab. Report each check separately. Do not spend generation credits for diagnostics.
-7. If any check fails, report partial setup and the exact blocker. Do not claim ready.
+One public integration package, one locally installed Mabar runtime. The plugin supplies shared agent instructions; the runtime supplies CLI and MCP; the existing Mabar extension supplies browser execution. No second MCP runtime or extension is bundled here.
 
-Updates: use the official agent marketplace and Mabar updater separately; never auto-upgrade REA Video or HyperFrames from an agent. Uninstall only Mabar's own plugin/MCP registration, preserving projects and credentials unless explicitly requested.
+## 1. Prerequisites
+
+- Use a local MCP-capable agent on the machine running Mabar Desktop. Cloud-only sessions cannot reach a local desktop without a supported, explicitly authorized local connection.
+- Run `python3 scripts/doctor.py` (Windows: `py -3 scripts/doctor.py`) from this repository. It checks PATH only, never executes binaries or reads credentials. Desktop clients may be installed even if their CLI is absent.
+- Obtain Mabar Desktop and its CLI only from the maintainer's verified distribution. This preview has no verified official installer URL. If missing, report the blocker; do not download substitute binaries or independently install upstream engines.
+- Start Mabar Desktop, complete required account authentication in its own UI, install the existing official Mabar Flow Extension and complete its supported local pairing. Do not request passwords, cookies or verification codes in agent chat. Login to a target website remains subject to that website's requirements.
+
+## 2. Install the plugin
+
+Follow [README](../README.md) using the existing agent's official plugin manager. Check existing marketplace entries first. Do not edit unrelated settings or change approval defaults.
+
+Plugin installation is independent of MCP registration. Installing the plugin does not register or enable browser control and does not prove the runtime is working.
+
+## 3. Register the local MCP (opt-in development configuration)
+
+The current development launch interface is:
+
+```sh
+mabar-agent mcp serve
+```
+
+This is a local stdio process, not a remote service. The example does not establish that any released installer supports it. There is no verified release version or cross-platform installation proof yet.
+
+Before registration, confirm the executable is the trusted installed Mabar CLI and verify `mabar-agent --help` and `mabar-agent mcp serve --help` on that executable without starting a server. If the command is missing or incompatible, stop and report the blocker. Resolve the actual absolute executable path; use that path in the examples if the agent does not inherit the terminal's PATH. Do not substitute a similarly named executable or an unofficial download.
+
+Only register after the user explicitly authorizes browser access. Check the current MCP configuration for an existing Mabar service, including under a different name. Keep one registration per host configuration; do not enable manual and plugin-bundled entries together. Never overwrite unrelated entries. Use the narrowest supported configuration scope the user approves.
+
+### Codex
+
+Use Settings → MCP servers → Add server (STDIO) in the local Desktop client, specifying name `mabar-browser`, the verified command and arguments `mcp`, `serve`. Alternatively, in a compatible local Codex CLI:
+
+```sh
+codex mcp list
+codex mcp add mabar-browser -- mabar-agent mcp serve
+```
+
+Manual TOML alternative: merge only the entry from [examples/codex-mcp.toml](../examples/codex-mcp.toml) into the applicable host configuration, not the whole file. Choose one method. See the [official Codex MCP guide](https://developers.openai.com/codex/mcp/).
+
+### Claude Code
+
+After checking the chosen scope and existing registrations:
+
+```sh
+claude mcp list
+claude mcp add --transport stdio mabar-browser -- mabar-agent mcp serve
+```
+
+Use the host's supported scope option when explicitly requested. See the [official Claude Code MCP guide](https://code.claude.com/docs/en/mcp).
+
+### Claude Desktop and other compatible local MCP clients
+
+Merge the single `mabar-browser` entry from [examples/mcp.json](../examples/mcp.json) into the client's MCP server configuration, using the actual trusted CLI path. Preserve all other entries. Use the client's official setup and restart/reload procedure; do not assume every host or OS supports the same configuration.
+
+## 4. Verify, do not assume
+
+Report each check as PASS, FAIL or NOT_RUN with a short reason.
+
+| Check | Required evidence |
+| --- | --- |
+| Plugin discovery | Host lists the requested Mabar plugin where supported |
+| CLI/runtime | Trusted installed CLI reports help/version and an independently verified compatible runtime |
+| MCP discovery | Host initializes the local server and lists actual tools |
+| Broker | A documented read-only MCP status operation reaches the local Desktop |
+| Extension/profile | Status confirms an authorized connected profile; omit account identifiers from shared logs |
+| Browser | An authorized harmless read-only browser operation returns its result; a lease or status alone is not proof of interactive control |
+| Production | Separate authorized workflow evidence; never spend generation credits for setup diagnostics |
+
+If an advertised tool is absent or an operation cannot be verified, mark that capability unavailable or NOT_RUN. Do not claim readiness from plugin installation, PATH detection, a successful handshake, or planned tool names alone. General browser-control capability, simultaneous sessions, and existing Flow non-regression require separate acceptance.
+
+## 5. Updates and removal
+
+Use the official agent plugin manager and Mabar updater separately. Do not auto-upgrade managed video dependencies or enable browser control automatically. To remove the integration, remove only the confirmed Mabar plugin and its specific MCP entry using the host's supported controls. Preserve user projects, credentials and unrelated settings.
