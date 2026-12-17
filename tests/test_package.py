@@ -23,3 +23,27 @@ class PackageTests(unittest.TestCase):
     def test_no_automatic_mcp(self):
         self.assertFalse((ROOT / "plugins/mabar/.mcp.json").exists())
         self.assertTrue((ROOT / "examples/mcp.json").exists())
+
+    def test_mcp_examples_same_launch_contract(self):
+        example = json.loads((ROOT / "examples/mcp.json").read_text())
+        self.assertEqual(list(example["mcpServers"]), ["mabar-browser"])
+        self.assertEqual(example["mcpServers"]["mabar-browser"], {
+            "command": "mabar-agent", "args": ["mcp", "serve"]
+        })
+        # The TOML example is intentionally a tiny, standalone configuration.
+        toml = (ROOT / "examples/codex-mcp.toml").read_text()
+        entries = [line.strip() for line in toml.splitlines()
+                   if line.strip() and not line.startswith("#")]
+        self.assertEqual(entries, [
+            "[mcp_servers.mabar-browser]",
+            'command = "mabar-agent"',
+            'args = ["mcp", "serve"]',
+        ])
+
+    def test_no_bundled_registration_or_stale_launch_command(self):
+        for path in (ROOT / ".mcp.json", ROOT / "plugins/mabar/.mcp.json"):
+            self.assertFalse(path.exists())
+        for name in ("README.md", "docs/setup.md", "docs/runtime-contract.md"):
+            text = (ROOT / name).read_text()
+            self.assertIn("mabar-agent mcp serve", text)
+            self.assertNotIn("mabar mcp serve --stdio", text)

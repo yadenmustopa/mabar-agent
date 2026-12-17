@@ -1,11 +1,10 @@
 {
   "mcpServers": {
-    "mabar": {
-      "command": "mabar",
+    "mabar-browser": {
+      "command": "mabar-agent",
       "args": [
         "mcp",
-        "serve",
-        "--stdio"
+        "serve"
       ]
     }
   }

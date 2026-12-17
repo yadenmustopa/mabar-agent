@@ -1,4 +1,4 @@
-# Runtime contract — proposed, not implemented by this repository
+# Runtime contract — development preview, not implemented by this repository
 
 The private Desktop + Backend repository owns runtime, CLI, job runner, API, registry, authentication and local MCP bridge. The existing private Extension repository owns browser interaction. No extra private repository or fork is required until an integration test proves it necessary.
 
@@ -13,6 +13,6 @@ The private Desktop + Backend repository owns runtime, CLI, job runner, API, reg
 | Human verification | Desktop | Pause affected resource and resume safely |
 | Registry and research | Backend | Evidence, metric provenance and access control |
 
-Candidate interface: `mabar doctor`, `mabar capabilities`, `mabar auth status`, `mabar mcp serve --stdio`. These are design targets only. Map to actual existing CLI before activating. Use summary/detail/raw responses, with stable IDs and evidence retrieval, preserve errors and exit codes. Track byte reduction separately from measured LLM token usage. No global command interception or provider proxy.
+The development launch contract for local MCP is `mabar-agent mcp serve` (stdio). It is not a verified released runtime interface. The command is documented for opt-in compatibility testing only; see [setup](setup.md) and the examples. Discover all other commands and tools from the actual trusted installed CLI and MCP host. A listing or handshake alone does not imply browser action, provider or production support. Use summary/detail/raw responses, with stable IDs and evidence retrieval, preserve errors and exit codes. Track byte reduction separately from measured LLM token usage. No global command interception or provider proxy.
 
-Release gates: test clean install on supported OS; confirm official signed download manifest and checksums; test both agent versions, plugin upgrade, uninstall, authentication, MCP and concurrent sessions. Prove replicate flow from reference to rendered output and verify no duplicate spend. Activate bundled MCP only after verified runtime support. Antigravity and other agents are future scope. Do not claim production readiness until gates pass.
+Release gates: test clean install on supported OS; confirm official signed download manifest and checksums; test both agent versions, plugin upgrade, uninstall, authentication, MCP and concurrent sessions. Prove replicate flow from reference to rendered output and verify no duplicate spend. No automatic MCP registration in this preview. Activate bundled MCP only after supported host packaging, compatible runtime, same-profile and cross-profile session isolation, and existing Flow non-regression have been verified. Antigravity and other agents are future scope. Do not claim production readiness until gates pass.
