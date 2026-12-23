@@ -13,13 +13,13 @@ Google Flow is only a generation tool. The Mabar CLI is the normal way to use it
 
 - Run `flow capabilities --account <email>` to see which models, modes, durations and aspect ratios that account can really do. Names are not capabilities.
 - Name the mode explicitly (for example `text_to_video`, `start_frame_to_video`, `reference_to_video`), give every reference a role, and name model, duration and aspect ratio. Check a request file first with `flow validate-request`, which sends nothing.
-- Credits are not a limit Mabar enforces and you do not need to ask the user for a budget. Read the balance (`flow credits get --account <email>`) to choose an account, not to ask permission. Tell the user which account you used. The cost Mabar records for an attempt is the balance before minus the balance after, so treat it as an upper bound: it also holds anything spent on that account outside Mabar's records.
+- Credits are not a limit Mabar enforces and you do not need to ask the user for a budget. Read the balance (`flow credits get --account <email> --project-id <Flow project id>`; without a Flow project the balance cannot be read) to choose an account, not to ask permission. Tell the user which account you used. The cost Mabar records for an attempt is the balance before minus the balance after, so treat it as an upper bound: it also holds anything spent on that account outside Mabar's records.
 
 ## 3. When credits run out or an account cannot do the job
 
 Keep going on another account instead of stopping:
 
-1. **Find candidates.** `mabar-agent accounts list`, `browser_tabs` (which Chrome profiles are connected), then `flow credits get` and `flow capabilities` for each.
+1. **Find candidates.** `mabar-agent accounts list`, `browser_tabs` (which Chrome profiles are connected), then `flow credits get` (with a Flow project of that account, `flow projects list`) and `flow capabilities` for each.
 2. **Choose** a connected account that has credits and supports the same model, mode, duration and aspect ratio. If the closest account differs in something that changes the output (model, duration, aspect ratio), say exactly what differs and ask before continuing; do not silently change the look of the video. If it differs only in ways that do not change the output, continue and mention it in your report.
 3. **Keep the work the same.** The Mabar project (script, shot list, references) does not change; only the Flow account and project do. On the new account:
    - create or select a Flow project (`flow project create` / `select`);
