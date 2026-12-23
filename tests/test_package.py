@@ -19,7 +19,7 @@ class PackageTests(unittest.TestCase):
             self.assertTrue((root / "skills/mabar/SKILL.md").exists())
     def test_refs(self):
         root = ROOT / "plugins/mabar/skills/mabar"
-        for name in ("research", "understand", "production", "editing", "generation", "browser"):
+        for name in ("research", "understand", "production", "editing", "generation", "browser", "flow"):
             self.assertTrue((root / "references" / (name + ".md")).exists())
     def test_tab_skill_is_shipped_and_has_no_borrowing_vocabulary(self):
         skill = ROOT / "plugins/mabar/skills/tutup-tab-browser/SKILL.md"
@@ -43,6 +43,25 @@ class PackageTests(unittest.TestCase):
             self.assertIn(needle, readme)
         for tool in ("browser_open_page", "browser_snapshot", "browser_click", "browser_type", "browser_upload", "browser_stage_file", "browser_verify_file"):
             self.assertIn(tool, readme)
+
+    def test_flow_reference_is_routed_and_public_safe(self):
+        root = ROOT / "plugins/mabar/skills/mabar"
+        flow = (root / "references/flow.md").read_text()
+        for needle in ("mabar-agent flow", "browser_open_profile", "flow credits get", "flow capabilities", "flow validate-request",
+                       "accounts list", "flow character build", "character binding verify", "R2V", "tutup-tab-browser"):
+            self.assertIn(needle, flow)
+        self.assertIn("not a limit Mabar enforces", flow)  # credits are not a Mabar limit
+        for stale in ("budget", "authorized limits"):
+            self.assertNotIn(stale, (root / "SKILL.md").read_text().lower())
+            self.assertNotIn(stale, (root / "references/generation.md").read_text().lower())
+        self.assertIn("references/flow.md", (root / "SKILL.md").read_text())
+        self.assertIn("flow.md", (root / "references/generation.md").read_text())
+        self.assertIn("flow.md", (root / "references/browser.md").read_text())
+        self.assertIn("references/flow.md", (ROOT / "plugins/mabar/skills/tutup-tab-browser/SKILL.md").read_text())
+        for path in (root / "SKILL.md", root / "references/generation.md", root / "references/flow.md"):
+            text = path.read_text()
+            self.assertIsNone(re.search(r"[\w.+-]+@[\w-]+\.[\w.]+", text), str(path))  # no email address
+            self.assertIsNone(re.search(r"(/home/|/mnt/|C:\\\\Users)", text), str(path))  # no machine path
 
     def test_no_automatic_mcp(self):
         self.assertFalse((ROOT / "plugins/mabar/.mcp.json").exists())
