@@ -13,7 +13,7 @@ Google Flow is only a generation tool. The Mabar CLI is the normal way to use it
 
 - Run `flow capabilities --account <email>` to see which models, modes, durations and aspect ratios that account can really do. Names are not capabilities.
 - Name the mode explicitly (for example `text_to_video`, `start_frame_to_video`, `reference_to_video`), give every reference a role, and name model, duration and aspect ratio. Check a request file first with `flow validate-request`, which sends nothing.
-- Credits are not a limit Mabar enforces and you do not need to ask the user for a budget. Read the balance (`flow credits get --account <email>`) to choose an account, not to ask permission. Tell the user which account you used.
+- Credits are not a limit Mabar enforces and you do not need to ask the user for a budget. Read the balance (`flow credits get --account <email>`) to choose an account, not to ask permission. Tell the user which account you used. The cost Mabar records for an attempt is the balance before minus the balance after, so treat it as an upper bound: it also holds anything spent on that account outside Mabar's records.
 
 ## 3. When credits run out or an account cannot do the job
 
@@ -23,7 +23,7 @@ Keep going on another account instead of stopping:
 2. **Choose** a connected account that has credits and supports the same model, mode, duration and aspect ratio. If the closest account differs in something that changes the output (model, duration, aspect ratio), say exactly what differs and ask before continuing; do not silently change the look of the video. If it differs only in ways that do not change the output, continue and mention it in your report.
 3. **Keep the work the same.** The Mabar project (script, shot list, references) does not change; only the Flow account and project do. On the new account:
    - create or select a Flow project (`flow project create` / `select`);
-   - bring the references over from Mabar storage: download them from the old account first if they live only there, then upload to the new project (`flow assets download`, `flow assets upload`). Assets are not pulled directly from one account into another;
+   - bring the references over from Mabar storage: download them from the old account first if they live only there, then upload to the new project (`flow assets download`, `flow assets upload`). The CLI has no direct account-to-account copy, so go through Mabar storage;
    - build the Characters again for the new account and project (`flow character build`) and verify them (`character binding verify`). A Character entity belongs to one account and one project; never reuse an entity id elsewhere;
    - reuse the same prompts, the same reference roles, the same model and the same voice settings from Mabar.
 4. **Regenerate only the shots that are not accepted yet.** Accepted shots stay.
@@ -42,7 +42,7 @@ A Flow Character needs: name, character info, a portrait (clear, waist up, sharp
 
 ## 5. Care that Mabar no longer does for you
 
-Mabar does not refuse what you do in a page and does not limit credits, but the CLI still rejects a request that is not valid: no explicit mode or reference roles, a model or duration the account does not have, a prompt blocked by content policy, a duplicate of a send still in flight, or an asset pulled straight from another account. Treat those errors as real and fix the request; do not look for a way around them.
+Mabar does not refuse what you do in a page and does not limit credits, but the CLI still rejects a request that is not valid: no explicit mode or reference roles, a model or duration the account does not have, a prompt blocked by content policy, or a duplicate of a send still in flight. Treat those errors as real and fix the request; do not look for a way around them.
 
 If a send is refused because a production permit, grant or budget is missing, the installed Mabar runtime is older than this guidance. Stop, report it to the user, and do not try to work around it.
 
