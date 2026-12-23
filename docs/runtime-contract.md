@@ -8,7 +8,7 @@ The private Desktop + Backend repository owns runtime, CLI, job runner, API, reg
 | REA Video and HyperFrames | Desktop | Pin tested versions; local smoke tests |
 | Generation and account history | Desktop | Reconcile timeout; authorized cross-account asset portability |
 | Local MCP stdio | Desktop | Handshake, authenticated local IPC, per-session authorization |
-| Shared browser pool | Desktop + Extension | Parallel Claude/Codex, safe lease release and reuse |
+| Browser control (connects the agent to Chrome) | Desktop + Extension | Parallel Claude/Codex sessions act on tabs they name without interfering; tabs can be listed, opened and closed; the agent, guided by the `tutup-tab-browser` skill, closes the tabs it no longer needs |
 | Native upload/download | Desktop + Extension | No crossed files; serialize foreground operations |
 | Human verification | Desktop | Pause affected resource and resume safely |
 | Registry and research | Backend | Evidence, metric provenance and access control |

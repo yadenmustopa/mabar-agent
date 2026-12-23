@@ -15,6 +15,8 @@ Follow [README](../README.md) using the existing agent's official plugin manager
 
 Plugin installation is independent of MCP registration. Installing the plugin does not register or enable browser control and does not prove the runtime is working.
 
+Installing the plugin also installs its skills, including `tutup-tab-browser`, which tells the agent to remember the browser tabs it opens and to close each one when it is no longer needed. After installing, check that the host lists the `tutup-tab-browser` skill (Claude Code: the `/skills` view of the session; Codex: the plugin's skill list) and report PASS, FAIL or NOT_RUN. The skill is instructions only: it does not register MCP or enable browser control.
+
 ## 3. Register the local MCP (opt-in development configuration)
 
 The current development launch interface is:
@@ -61,12 +63,12 @@ Report each check as PASS, FAIL or NOT_RUN with a short reason.
 
 | Check | Required evidence |
 | --- | --- |
-| Plugin discovery | Host lists the requested Mabar plugin where supported |
+| Plugin discovery | Host lists the requested Mabar plugin, and its `mabar` and `tutup-tab-browser` skills, where supported |
 | CLI/runtime | Trusted installed CLI reports help/version and an independently verified compatible runtime |
 | MCP discovery | Host initializes the local server and lists actual tools |
 | Broker | A documented read-only MCP status operation reaches the local Desktop |
 | Extension/profile | Status confirms an authorized connected profile; omit account identifiers from shared logs |
-| Browser | An authorized harmless read-only browser operation returns its result; a lease or status alone is not proof of interactive control |
+| Browser | An authorized harmless read-only browser operation (for example `browser_tabs`, then a snapshot of a tab you opened) returns its result; a connection or a tab list alone is not proof of interactive control |
 | Production | Separate authorized workflow evidence; never spend generation credits for setup diagnostics |
 
 If an advertised tool is absent or an operation cannot be verified, mark that capability unavailable or NOT_RUN. Do not claim readiness from plugin installation, PATH detection, a successful handshake, or planned tool names alone. General browser-control capability, simultaneous sessions, and existing Flow non-regression require separate acceptance.
