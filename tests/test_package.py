@@ -51,6 +51,10 @@ class PackageTests(unittest.TestCase):
                        "accounts list", "flow character build", "character binding verify", "R2V", "tutup-tab-browser"):
             self.assertIn(needle, flow)
         self.assertIn("not a limit Mabar enforces", flow)  # credits are not a Mabar limit
+        self.assertIn("the CLI still rejects a request that is not valid", flow)  # not every send is accepted
+        self.assertIn("older than this guidance", flow)  # an old runtime that still wants a permit is reported, not worked around
+        self.assertIn("same rule as in the `tutup-tab-browser` skill", flow)  # one rule for irreversible actions
+        self.assertNotIn("does not refuse sends", flow)
         for stale in ("budget", "authorized limits"):
             self.assertNotIn(stale, (root / "SKILL.md").read_text().lower())
             self.assertNotIn(stale, (root / "references/generation.md").read_text().lower())
