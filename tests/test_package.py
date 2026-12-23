@@ -55,6 +55,8 @@ class PackageTests(unittest.TestCase):
         self.assertIn("older than this guidance", flow)  # an old runtime that still wants a permit is reported, not worked around
         self.assertIn("same rule as in the `tutup-tab-browser` skill", flow)  # one rule for irreversible actions
         self.assertNotIn("does not refuse sends", flow)
+        self.assertIn("approval_required", flow)  # a spending command answers this first; the agent must know how to continue
+        self.assertIn("--auto-approve", flow)
         for stale in ("budget", "authorized limits"):
             self.assertNotIn(stale, (root / "SKILL.md").read_text().lower())
             self.assertNotIn(stale, (root / "references/generation.md").read_text().lower())
