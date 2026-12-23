@@ -1,4 +1,5 @@
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -20,6 +21,21 @@ class PackageTests(unittest.TestCase):
         root = ROOT / "plugins/mabar/skills/mabar"
         for name in ("research", "understand", "production", "editing", "generation", "browser"):
             self.assertTrue((root / "references" / (name + ".md")).exists())
+    def test_tab_skill_is_shipped_and_has_no_borrowing_vocabulary(self):
+        skill = ROOT / "plugins/mabar/skills/tutup-tab-browser/SKILL.md"
+        text = skill.read_text()
+        self.assertTrue(text.startswith("---\nname: tutup-tab-browser\n"))
+        for needle in ("browser_tabs", "browser_open_page", "browser_close_tab", "flow_busy", "ACTION_TIMEOUT"):
+            self.assertIn(needle, text)
+        browser = (ROOT / "plugins/mabar/skills/mabar/references/browser.md").read_text()
+        self.assertIn("tutup-tab-browser", browser)
+        for name in (skill, ROOT / "plugins/mabar/skills/mabar/references/browser.md", ROOT / "docs/setup.md", ROOT / "README.md"):
+            lowered = name.read_text().lower()
+            for word in ("lease", "reconcile", "heartbeat", "acquire", "fence"):
+                self.assertIsNone(re.search(r"\b" + word, lowered), (str(name), word))
+        for host in ("claude", "codex"):
+            self.assertTrue((ROOT / f"plugins/mabar/.{host}-plugin/plugin.json").exists())
+
     def test_no_automatic_mcp(self):
         self.assertFalse((ROOT / "plugins/mabar/.mcp.json").exists())
         self.assertTrue((ROOT / "examples/mcp.json").exists())

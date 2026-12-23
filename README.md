@@ -31,7 +31,7 @@ Run `python3 scripts/doctor.py` (Windows: `py -3 scripts/doctor.py`) from this r
 
 ## Architecture
 
-Mabar CLI first; MCP for interactive browser control; shared skills for agent decisions. Mabar owns assets, jobs, authentication, account selection and registry. REA Video and HyperFrames are managed dependencies of Mabar, not separately installed agent plugins. No global hooks, API proxy or separate AI orchestrator.
+Mabar CLI first; MCP for interactive browser control (it only connects the agent to Chrome; the agent decides which tab to use); shared skills for agent decisions, including `tutup-tab-browser`, which closes the tabs the agent no longer needs. Mabar owns assets, jobs, authentication, account selection and registry. REA Video and HyperFrames are managed dependencies of Mabar, not separately installed agent plugins. No global hooks, API proxy or separate AI orchestrator.
 
 - [Runtime contract and release gates](docs/runtime-contract.md)
 - [Upstream references](docs/upstream.md)
