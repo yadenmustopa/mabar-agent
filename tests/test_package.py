@@ -36,6 +36,14 @@ class PackageTests(unittest.TestCase):
         for host in ("claude", "codex"):
             self.assertTrue((ROOT / f"plugins/mabar/.{host}-plugin/plugin.json").exists())
 
+    def test_readme_explains_how_to_install_mabar_control_chrome_for_every_agent(self):
+        readme = (ROOT / "README.md").read_text()
+        for needle in ("## Mabar Control Chrome", "tutup-tab-browser", "mabar-agent mcp serve", "claude mcp add", "codex mcp add",
+                       "examples/mcp.json", "plugins/mabar/skills/tutup-tab-browser/", "browser_tabs", "browser_close_tab", "Chrome extension"):
+            self.assertIn(needle, readme)
+        for tool in ("browser_open_page", "browser_snapshot", "browser_click", "browser_type", "browser_upload", "browser_stage_file", "browser_verify_file"):
+            self.assertIn(tool, readme)
+
     def test_no_automatic_mcp(self):
         self.assertFalse((ROOT / "plugins/mabar/.mcp.json").exists())
         self.assertTrue((ROOT / "examples/mcp.json").exists())
