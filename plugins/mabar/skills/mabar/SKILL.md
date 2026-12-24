@@ -11,7 +11,7 @@ Route by user goal and load only the relevant reference:
 - Analyze or replicate a supplied video: references/understand.md and references/production.md.
 - Create or adapt: references/production.md; research only as needed.
 - Edit or render: references/editing.md.
-- Generate media: references/generation.md.
+- Generate media: references/generation.md. Google Flow (generation, Characters, switching accounts): references/flow.md.
 - Browser interaction: references/browser.md.
 
-System first: use deterministic tools for measurements, filtering, job execution, polling, validation and storage. Agent handles interpretation, creative decisions and unresolved exceptions. Use compact results and retrieve evidence selectively. Never hide errors. Preserve project state, explicit user goal, budget, provenance and permissions. Do not publish or spend beyond authorized limits. CAPTCHA/MFA requires manual user action. Never expose credentials.
+System first: use deterministic tools for measurements, filtering, job execution, polling, validation and storage. Agent handles interpretation, creative decisions and unresolved exceptions. Use compact results and retrieve evidence selectively. Never hide errors. Preserve project state, explicit user goal, provenance and permissions. Do not publish unless the user explicitly asked for it. Mabar does not limit credits; managing Flow accounts is your job (references/flow.md). CAPTCHA/MFA requires manual user action. Never expose credentials.

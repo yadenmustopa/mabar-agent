@@ -19,7 +19,7 @@ class PackageTests(unittest.TestCase):
             self.assertTrue((root / "skills/mabar/SKILL.md").exists())
     def test_refs(self):
         root = ROOT / "plugins/mabar/skills/mabar"
-        for name in ("research", "understand", "production", "editing", "generation", "browser"):
+        for name in ("research", "understand", "production", "editing", "generation", "browser", "flow"):
             self.assertTrue((root / "references" / (name + ".md")).exists())
     def test_tab_skill_is_shipped_and_has_no_borrowing_vocabulary(self):
         skill = ROOT / "plugins/mabar/skills/tutup-tab-browser/SKILL.md"
@@ -43,6 +43,34 @@ class PackageTests(unittest.TestCase):
             self.assertIn(needle, readme)
         for tool in ("browser_open_page", "browser_snapshot", "browser_click", "browser_type", "browser_upload", "browser_stage_file", "browser_verify_file"):
             self.assertIn(tool, readme)
+
+    def test_flow_reference_is_routed_and_public_safe(self):
+        root = ROOT / "plugins/mabar/skills/mabar"
+        flow = (root / "references/flow.md").read_text()
+        for needle in ("mabar-agent flow", "browser_open_profile", "flow credits get", "flow capabilities", "flow validate-request",
+                       "accounts list", "flow character build", "character binding verify", "R2V", "tutup-tab-browser"):
+            self.assertIn(needle, flow)
+        self.assertIn("not a limit Mabar enforces", flow)  # credits are not a Mabar limit
+        self.assertIn("the CLI still rejects a request that is not valid", flow)  # not every send is accepted
+        self.assertIn("older than this guidance", flow)  # an old runtime that still wants a permit is reported, not worked around
+        self.assertIn("same rule as in the `tutup-tab-browser` skill", flow)  # one rule for irreversible actions
+        self.assertNotIn("does not refuse sends", flow)
+        self.assertIn("approval_required", flow)  # an older runtime still answers this first; the agent must know how to continue
+        self.assertIn("Runs directly", flow)  # current Mabar has no approval step for Flow commands
+        self.assertIn("--auto-approve", flow)
+        for stale in ("budget", "authorized limits"):
+            self.assertNotIn(stale, (root / "SKILL.md").read_text().lower())
+            self.assertNotIn(stale, (root / "references/generation.md").read_text().lower())
+        self.assertIn("references/flow.md", (root / "SKILL.md").read_text())
+        self.assertIn("flow.md", (root / "references/generation.md").read_text())
+        self.assertIn("flow.md", (root / "references/browser.md").read_text())
+        self.assertIn("references/flow.md", (ROOT / "plugins/mabar/skills/tutup-tab-browser/SKILL.md").read_text())
+        self.assertIn("Do not add it on your own", flow)  # an older runtime's approval is the user's to give
+        for path in (root / "SKILL.md", root / "references/generation.md", root / "references/flow.md",
+                     root / "references/browser.md", ROOT / "plugins/mabar/skills/tutup-tab-browser/SKILL.md"):
+            text = path.read_text()
+            self.assertIsNone(re.search(r"[\w.+-]+@[\w-]+\.[\w.]+", text), str(path))  # no email address
+            self.assertIsNone(re.search(r"(/home/|/mnt/|/Users/|[A-Za-z]:\\Users)", text), str(path))  # no machine path
 
     def test_no_automatic_mcp(self):
         self.assertFalse((ROOT / "plugins/mabar/.mcp.json").exists())
