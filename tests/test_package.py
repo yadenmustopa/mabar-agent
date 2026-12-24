@@ -65,10 +65,12 @@ class PackageTests(unittest.TestCase):
         self.assertIn("flow.md", (root / "references/generation.md").read_text())
         self.assertIn("flow.md", (root / "references/browser.md").read_text())
         self.assertIn("references/flow.md", (ROOT / "plugins/mabar/skills/tutup-tab-browser/SKILL.md").read_text())
-        for path in (root / "SKILL.md", root / "references/generation.md", root / "references/flow.md"):
+        self.assertIn("Do not add it on your own", flow)  # an older runtime's approval is the user's to give
+        for path in (root / "SKILL.md", root / "references/generation.md", root / "references/flow.md",
+                     root / "references/browser.md", ROOT / "plugins/mabar/skills/tutup-tab-browser/SKILL.md"):
             text = path.read_text()
             self.assertIsNone(re.search(r"[\w.+-]+@[\w-]+\.[\w.]+", text), str(path))  # no email address
-            self.assertIsNone(re.search(r"(/home/|/mnt/|C:\\\\Users)", text), str(path))  # no machine path
+            self.assertIsNone(re.search(r"(/home/|/mnt/|/Users/|[A-Za-z]:\\Users)", text), str(path))  # no machine path
 
     def test_no_automatic_mcp(self):
         self.assertFalse((ROOT / "plugins/mabar/.mcp.json").exists())
