@@ -6,10 +6,11 @@ For the short, per-agent version of this guide for Mabar Control Chrome (skill, 
 
 ## 1. Prerequisites
 
-- Use a local MCP-capable agent on the machine running Mabar Desktop. Cloud-only sessions cannot reach a local desktop without a supported, explicitly authorized local connection.
+- Use an agent with access to the trusted local Mabar CLI. Cloud-only sessions need a supported, explicitly authorized local connection. Browser work also needs a local MCP-capable agent.
 - Run `python3 scripts/doctor.py` (Windows: `py -3 scripts/doctor.py`) from this repository. It checks PATH only, never executes binaries or reads credentials. Desktop clients may be installed even if their CLI is absent.
 - Obtain Mabar Desktop and its CLI only from the maintainer's verified distribution. This preview has no verified official installer URL. If missing, report the blocker; do not download substitute binaries or independently install upstream engines.
-- Start Mabar Desktop, complete required account authentication in its own UI, install the existing official Mabar Flow Extension and complete its supported local pairing. Do not request passwords, cookies or verification codes in agent chat. Login to a target website remains subject to that website's requirements.
+- For Desktop CLI operations, open Mabar Desktop when the CLI reports that the app is needed. Use the app's own UI for authentication.
+- For browser work, install the official Mabar Extension in the approved Chrome profile and complete pairing. A compatible standalone browser runtime can serve browser-only requests without opening Desktop. Do not ask for passwords, cookies or verification codes in agent chat.
 
 ## 2. Install the plugin
 
@@ -19,9 +20,9 @@ Plugin installation is independent of MCP registration. Installing the plugin do
 
 Installing the plugin also installs its skills, including `tutup-tab-browser`, which tells the agent to remember the browser tabs it opens and to close each one when it is no longer needed. After installing, check that the host lists the `tutup-tab-browser` skill (Claude Code: the `/skills` view of the session; Codex: the plugin's skill list) and report PASS, FAIL or NOT_RUN. The skill is instructions only: it does not register MCP or enable browser control.
 
-## 3. Register the local MCP (opt-in development configuration)
+## 3. Register MCP only for browser work
 
-The current development launch interface is:
+CLI-only tasks do not need this step. The current local browser launch interface is:
 
 ```sh
 mabar-agent mcp serve
@@ -66,11 +67,8 @@ Report each check as PASS, FAIL or NOT_RUN with a short reason.
 | Check | Required evidence |
 | --- | --- |
 | Plugin discovery | Host lists the requested Mabar plugin, and its `mabar` and `tutup-tab-browser` skills, where supported |
-| CLI/runtime | Trusted installed CLI reports help/version and an independently verified compatible runtime |
-| MCP discovery | Host initializes the local server and lists actual tools |
-| Broker | A documented read-only MCP status operation reaches the local Desktop |
-| Extension/profile | Status confirms an authorized connected profile; omit account identifiers from shared logs |
-| Browser | An authorized harmless read-only browser operation (for example `browser_tabs`, then a snapshot of a tab you opened) returns its result; a connection or a tab list alone is not proof of interactive control |
+| Desktop CLI | Verify the trusted executable, then run `mabar-agent --json doctor` and check `capabilities` for the requested Desktop operation. |
+| Browser MCP | Host initializes the server and lists browser tools. `browser_tabs` identifies the approved connected profile. A snapshot of a harmless tab you opened proves a browser action; omit account identifiers from shared logs. |
 | Production | Separate authorized workflow evidence; never spend generation credits for setup diagnostics |
 
 If an advertised tool is absent or an operation cannot be verified, mark that capability unavailable or NOT_RUN. Do not claim readiness from plugin installation, PATH detection, a successful handshake, or planned tool names alone. General browser-control capability, simultaneous sessions, and existing Flow non-regression require separate acceptance.

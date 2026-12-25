@@ -1,11 +1,11 @@
 # Flow (generation, Characters, accounts)
 
-Google Flow is only a generation tool. The Mabar CLI is the normal way to use it, and everything you need to know about how to work with Flow is in this file. Mabar does not limit credits and does not ask the user to approve spending: you manage accounts and keep the work consistent. Check `mabar-agent flow --help` and the help of any command before first use; this file does not prove a command exists in the installed runtime.
+Use this reference for Flow routing and account choices. The installed CLI is the authority for actual command names and capabilities. Mabar does not limit credits and does not ask the user to approve spending: you manage accounts and keep the work consistent. Check `mabar-agent flow --help` and the help of any command before first use; this file does not prove a command exists in the installed runtime.
 
 ## 1. Route: CLI first, Chrome as the fallback
 
 - **Normal path:** `mabar-agent flow ...` (`generate`, `upscale`, `assets`, `project`, `credits`, `capabilities`, `validate-request`, `attempts`, `character`). Mabar writes every send to its attempt record before it leaves, so a lost answer can be recovered instead of sent twice.
-- **Runs directly.** In current Mabar, the Flow commands above run when you call them; there is no approval step. If one of them still answers `approval_required` with a token, the installed Mabar runtime is older than this guidance: stop, tell the user, and let them decide whether you may repeat it with `mabar-agent --auto-approve ...` (or `MABAR_CLI_AUTO_APPROVE=1`). Do not add it on your own. Any other command that asks for a token is not a Flow command: follow what the user asked for, and do not add `--auto-approve` on your own.
+- **Runs directly.** The current Mabar runtime allows the Flow commands above to run without an approval step; `flow:refresh-bearer` is blocked. If one of these operations returns `approval_required`, stop and verify its capability against the installed build. It may be older than this guidance. Do not add it on your own: `--auto-approve` or an approval token must follow the user's authorization and the installed runtime's contract.
 - **Fallback:** if the CLI returns an error you cannot fix, or cannot do the step at all, use Mabar Control Chrome on the Chrome profile of the target Flow account: pick the profile by the account email (`browser_tabs`, `browser_open_profile` if it is not running), open the Flow project in a tab, do the step on the page, and follow the `tutup-tab-browser` skill for tabs. A request the CLI rejects as not valid (section 5) is not such an error: fix the request instead of sending it through Chrome. Neither is a refusal by the provider (content policy, verification, a block or a limit placed on the account): do not retry that through the page; stop and tell the user.
 - **Read back after browser work.** Mabar does not record what you do in a page. Afterwards read the result through the CLI (`flow assets list`, `flow credits get`, `character binding verify`) so Mabar's view matches the account.
 - **Never repeat a send after a timeout before you have looked.** CLI: `flow attempts show`, then `flow attempts reconcile` (Mabar decides from its own read of the project). Browser: `browser_snapshot` of the page first.
@@ -18,7 +18,7 @@ Google Flow is only a generation tool. The Mabar CLI is the normal way to use it
 
 ## 3. When credits run out or an account cannot do the job
 
-Keep going on another account instead of stopping:
+Use the initial account and project already specified by the user. Ask only for missing or ambiguous initial context. If credits run out, you may continue on another authorized, connected account under the conditions below. Resolve any uncertain previous send before changing account or route:
 
 1. **Find candidates.** `mabar-agent accounts list`, `browser_tabs` (which Chrome profiles are connected), then `flow credits get` (with a Flow project of that account, `flow projects list`) and `flow capabilities` for each.
 2. **Choose** a connected account that has credits and supports the same model, mode, duration and aspect ratio. If the closest account differs in something that changes the output (model, duration, aspect ratio), say exactly what differs and ask before continuing; do not silently change the look of the video. If it differs only in ways that do not change the output, continue and mention it in your report.
@@ -37,7 +37,7 @@ Running out of credits is a normal reason to continue on another account the use
 
 A Flow Character needs: name, character info, a portrait (clear, waist up, sharp face, natural skin), a body reference in four views (front, back, left, right) whose face matches the portrait, a voice preset and the matching customize-performance text. Take the voice choice from Mabar's voice tools; do not guess it.
 
-- Build it with `mabar-agent flow character build` for the target account and project. If that fails or cannot do the step, create it in the Flow page through Chrome (menu Characters in the target project) with the same data, then verify it through the CLI.
+- Build it with `mabar-agent flow character build` for the target account and project. If the CLI is unavailable for this step and the fallback conditions in section 1 hold, create it in the Flow page through Chrome (menu Characters in the target project) with the same data, then verify it through the CLI.
 - A Character is a reference for image generation, and for video only in reference-to-video (R2V). It cannot be used as a start or end frame.
 - Use the Mabar Character records as the source: portrait and body belong to the Character, not to a Flow account.
 

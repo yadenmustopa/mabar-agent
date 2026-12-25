@@ -1,3 +1,5 @@
 # Generation
 
-Existing Mabar CLI is primary. When it errors in a way you cannot fix, or cannot do the step, use Mabar Control Chrome on the target Flow account's profile; see flow.md. Read the state after a timeout before sending again. The Mabar project is independent of the Flow account: when an account runs out of credits or cannot do the job, continue on another connected account and keep Characters, references, prompts and the script the same (flow.md). Do not switch accounts to evade verification, CAPTCHA or provider restrictions. Save every attempt, account, provider project, input and output provenance. Download validated assets to Mabar storage for portability. Preserve user-uploaded product identity evidence; generated derivatives are not proof. Batch independent jobs through the system if supported.
+Use [Flow](flow.md) for the CLI route, validation, browser fallback, timeout recovery and account changes.
+
+Keep the prompt, reference roles and project scope explicit. Use Mabar to record attempts and provenance and download validated assets into its project storage. Use original product evidence for identity; a generated derivative is not evidence of the original product. Batch independent jobs only when the runtime supports it.

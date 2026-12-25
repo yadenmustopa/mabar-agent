@@ -4,7 +4,7 @@ description: Use Mabar for video research, video understanding, reference replic
 ---
 # Mabar
 
-Use the installed Mabar runtime as the authority for capabilities. Verify the trusted installed CLI and check its help before calling unfamiliar commands. The development MCP entry point is `mabar-agent mcp serve`; verify compatibility before use. Proposed commands are not implemented merely because this skill describes them. If missing, report the blocker; do not independently install engines or bypass Mabar.
+Use the installed Mabar runtime as the authority for capabilities. Verify the trusted installed CLI and check its help before calling unfamiliar commands. Use the CLI for Mabar operations. For authorized browser work, verify the local browser MCP entry point `mabar-agent mcp serve` before use. Proposed commands are not implemented merely because this skill describes them. If missing, report the blocker; do not independently install engines or bypass Mabar.
 
 Route by user goal and load only the relevant reference:
 - Research or winning recommendations: references/research.md.
