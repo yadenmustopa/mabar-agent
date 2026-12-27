@@ -2,6 +2,8 @@
 
 One public integration package, one locally installed Mabar runtime. The plugin supplies shared agent instructions; the runtime supplies CLI and MCP; the existing Mabar extension supplies browser execution. No second MCP runtime or extension is bundled here.
 
+Working from the Mabar sources instead of an installed runtime: use [development setup](development.md).
+
 For the short, per-agent version of this guide for Mabar Control Chrome (skill, MCP tools and extension), see the "Mabar Control Chrome" section of the [README](../README.md).
 
 ## 1. Prerequisites

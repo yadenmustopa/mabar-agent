@@ -18,7 +18,7 @@ Use this reference for Flow routing and account choices. The installed CLI is th
 
 ## 3. When credits run out or an account cannot do the job
 
-Use the initial account and project already specified by the user. Ask only for missing or ambiguous initial context. If credits run out, you may continue on another authorized, connected account under the conditions below. Resolve any uncertain previous send before changing account or route:
+Use the account and project the user named. If the user named none, choose yourself: find the connected accounts and their credits (step 1 below), take one that can do the job and pick or create a Flow project on it; do not wait for the user to choose an account or set a budget, and say which account you used. If credits run out, you may continue on another connected account under the conditions below. Resolve any uncertain previous send before changing account or route:
 
 1. **Find candidates.** `mabar-agent accounts list`, `browser_tabs` (which Chrome profiles are connected), then `flow credits get` (with a Flow project of that account, `flow projects list`) and `flow capabilities` for each.
 2. **Choose** a connected account that has credits and supports the same model, mode, duration and aspect ratio. If the closest account differs in something that changes the output (model, duration, aspect ratio), say exactly what differs and ask before continuing; do not silently change the look of the video. If it differs only in ways that do not change the output, continue and mention it in your report.

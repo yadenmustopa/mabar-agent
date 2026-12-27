@@ -39,6 +39,8 @@ Run `python3 scripts/doctor.py` (Windows: `py -3 scripts/doctor.py`) from this r
 
 Mabar Control Chrome connects your agent to your own Chrome: it lists your Chrome profiles and tabs, opens a page as a new tab, acts on the tab the agent names (read, screenshot, click, type, press a key, scroll, upload a file) and closes a tab when asked. It only connects; it does not own or lock tabs and it does not refuse an action because of what is on the page. **The agent decides which tab to touch and when to close it.** That is what the `tutup-tab-browser` skill in this repository teaches every agent: remember the tabs you open, act only on your own tabs, close each one when it is no longer needed, never close a Flow tab that is making a video, and ask the user before a password, a payment, a deletion or anything that cannot be undone.
 
+Developing from source (the released installer and a current Web Store build do not exist yet)? Follow [development setup](docs/development.md), verified on Linux.
+
 It has three parts, and all three are needed:
 
 | Part | What it is | Where it comes from |
