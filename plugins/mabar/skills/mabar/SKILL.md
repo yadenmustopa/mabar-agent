@@ -18,4 +18,6 @@ Product data: never assume a product's size (`dimension`). Fill it only from wha
 
 Product photos are stored once. Never ask the user again for a photo Mabar already has: `mabar-agent --json product-reference photos <id>` saves them as local files (main photo and multi-view sheet) to use as references. The generation prompt is written at generation time; it is not stored on the product.
 
+Uploading a local file: Mabar only reads from its own folders, listed by `mabar-agent --json schema` (`data.workspace_roots`). Copy a file from elsewhere into a subfolder of the user's result folder (not the app data folder) and upload the copy; `PATH_OUTSIDE_WORKSPACE` means it is still outside. If no result folder is listed, ask the user to choose one in Mabar.
+
 System first: use deterministic tools for measurements, filtering, job execution, polling, validation and storage. Agent handles interpretation, creative decisions and unresolved exceptions. Use compact results and retrieve evidence selectively. Never hide errors. Preserve project state, explicit user goal, provenance and permissions. Do not publish unless the user explicitly asked for it. Mabar does not limit credits; managing Flow accounts is your job (references/flow.md). CAPTCHA/MFA requires manual user action. Never expose credentials.
