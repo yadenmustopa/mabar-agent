@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.3.0
+
+- The browser skill is named `control-chrome`, after Mabar Control Chrome. Its tab rules are part of it; a current Mabar runtime also sends a short version of them when the MCP server connects, so they apply without the plugin.
+
 ## 0.2.0
 
 - **Renamed, one skill per job, English names.** `tutup-tab-browser` is now `browser` and covers every browser tool. The reference files of the `mabar` skill became the skills `research`, `product`, `flow`, `video` and `edit`. Update or reinstall the plugin to get them.

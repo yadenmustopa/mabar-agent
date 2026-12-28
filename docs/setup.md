@@ -20,7 +20,7 @@ Follow [README](../README.md) using the existing agent's official plugin manager
 
 Plugin installation is independent of MCP registration. Installing the plugin does not register or enable browser control and does not prove the runtime is working.
 
-Installing the plugin also installs its skills, one per job (`mabar`, `browser`, `research`, `product`, `flow`, `video`, `edit`). The `browser` skill tells the agent to remember the browser tabs it opens and to close each one when it is no longer needed. After installing, check that the host lists these skills (Claude Code: the `/skills` view of the session; Codex: the plugin's skill list) and report PASS, FAIL or NOT_RUN. The skill is instructions only: it does not register MCP or enable browser control.
+Installing the plugin also installs its skills, one per job (`mabar`, `control-chrome`, `research`, `product`, `flow`, `video`, `edit`). The `control-chrome` skill tells the agent to remember the browser tabs it opens and to close each one when it is no longer needed. After installing, check that the host lists these skills (Claude Code: the `/skills` view of the session; Codex: the plugin's skill list) and report PASS, FAIL or NOT_RUN. The skill is instructions only: it does not register MCP or enable browser control.
 
 ## 3. Register MCP only for browser work
 
@@ -68,7 +68,7 @@ Report each check as PASS, FAIL or NOT_RUN with a short reason.
 
 | Check | Required evidence |
 | --- | --- |
-| Plugin discovery | Host lists the requested Mabar plugin, and its skills (`mabar`, `browser`, `research`, `product`, `flow`, `video`, `edit`), where supported |
+| Plugin discovery | Host lists the requested Mabar plugin, and its skills (`mabar`, `control-chrome`, `research`, `product`, `flow`, `video`, `edit`), where supported |
 | Desktop CLI | Verify the trusted executable, then run `mabar-agent --json doctor` and check `capabilities` for the requested Desktop operation. |
 | Browser MCP | Host initializes the server and lists browser tools. `browser_tabs` identifies the approved connected profile. A snapshot of a harmless tab you opened proves a browser action; omit account identifiers from shared logs. |
 | Production | Separate authorized workflow evidence; never spend generation credits for setup diagnostics |

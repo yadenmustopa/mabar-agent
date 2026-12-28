@@ -1,8 +1,8 @@
 ---
-name: browser
-description: Control Chrome through the Mabar browser tools (open a page, read, screenshot, click, type, scroll, upload, download check, close tabs). Use whenever you open or work in Chrome tabs through Mabar, and close the tabs you opened when they are no longer needed.
+name: control-chrome
+description: Mabar Control Chrome. Control Chrome through the Mabar browser tools (open a page, read, screenshot, click, type, scroll, upload, download check, close tabs). Use whenever you open or work in Chrome tabs through Mabar, and close the tabs you opened when they are no longer needed.
 ---
-# Browser control
+# Mabar Control Chrome
 
 Use this for authorized interactive browser work only if the installed runtime actually exposes the tools. The plugin does not register them; see the setup guide. A connection or a tab list alone is not proof that actions work.
 

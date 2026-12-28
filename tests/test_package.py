@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 class PackageTests(unittest.TestCase):
-    SKILLS = ("browser", "edit", "flow", "mabar", "product", "research", "video")
+    SKILLS = ("control-chrome", "edit", "flow", "mabar", "product", "research", "video")
 
     def skill(self, name):
         return (ROOT / "plugins/mabar/skills" / name / "SKILL.md").read_text()
@@ -20,7 +20,7 @@ class PackageTests(unittest.TestCase):
             for host in ("claude", "codex"):
                 manifest = json.loads((root / f".{host}-plugin/plugin.json").read_text())
                 self.assertEqual(manifest["name"], entry["name"])
-                self.assertEqual(manifest["version"], "0.2.0")
+                self.assertEqual(manifest["version"], "0.3.0")
             self.assertTrue((root / "skills/mabar/SKILL.md").exists())
     def test_one_english_named_skill_per_job(self):
         folders = sorted(p.name for p in (ROOT / "plugins/mabar/skills").iterdir())
@@ -34,12 +34,12 @@ class PackageTests(unittest.TestCase):
                 self.assertIn("| `%s` |" % name, self.skill("mabar"))
 
     def test_browser_skill_covers_every_tool_and_has_no_borrowing_vocabulary(self):
-        text = self.skill("browser")
+        text = self.skill("control-chrome")
         for needle in ("browser_tabs", "browser_profiles", "browser_open_profile", "browser_open_page", "browser_navigate",
                        "browser_snapshot", "browser_screenshot", "browser_click", "browser_type", "browser_key", "browser_scroll",
                        "browser_stage_file", "browser_upload", "browser_verify_file", "browser_close_tab", "flow_busy", "ACTION_TIMEOUT"):
             self.assertIn(needle, text)
-        for name in (ROOT / "plugins/mabar/skills/browser/SKILL.md", ROOT / "docs/setup.md", ROOT / "README.md"):
+        for name in (ROOT / "plugins/mabar/skills/control-chrome/SKILL.md", ROOT / "docs/setup.md", ROOT / "README.md"):
             lowered = name.read_text().lower()
             for word in ("lease", "reconcile", "heartbeat", "acquire", "fence"):
                 self.assertIsNone(re.search(r"\b" + word, lowered), (str(name), word))
@@ -48,8 +48,8 @@ class PackageTests(unittest.TestCase):
 
     def test_readme_explains_how_to_install_mabar_control_chrome_for_every_agent(self):
         readme = (ROOT / "README.md").read_text()
-        for needle in ("## Mabar Control Chrome", "`browser`", "mabar-agent mcp serve", "claude mcp add", "codex mcp add",
-                       "examples/mcp.json", "plugins/mabar/skills/browser/", "browser_tabs", "browser_close_tab", "Chrome extension"):
+        for needle in ("## Mabar Control Chrome", "`control-chrome`", "mabar-agent mcp serve", "claude mcp add", "codex mcp add",
+                       "examples/mcp.json", "plugins/mabar/skills/control-chrome/", "browser_tabs", "browser_close_tab", "Chrome extension"):
             self.assertIn(needle, readme)
         for tool in ("browser_open_page", "browser_snapshot", "browser_click", "browser_type", "browser_upload", "browser_stage_file", "browser_verify_file"):
             self.assertIn(tool, readme)
@@ -57,12 +57,12 @@ class PackageTests(unittest.TestCase):
     def test_flow_skill_is_routed(self):
         flow = self.skill("flow")
         for needle in ("mabar-agent flow", "browser_open_profile", "flow credits get", "flow capabilities", "flow validate-request",
-                       "accounts list", "flow character build", "character binding verify", "R2V", "follow the `browser` skill"):
+                       "accounts list", "flow character build", "character binding verify", "R2V", "follow the `control-chrome` skill"):
             self.assertIn(needle, flow)
         self.assertIn("not a limit Mabar enforces", flow)  # credits are not a Mabar limit
         self.assertIn("the CLI still rejects a request that is not valid", flow)  # not every send is accepted
         self.assertIn("older than this guidance", flow)  # an old runtime that still wants a permit is reported, not worked around
-        self.assertIn("same rule as in the `browser` skill", flow)  # one rule for irreversible actions
+        self.assertIn("same rule as in the `control-chrome` skill", flow)  # one rule for irreversible actions
         self.assertNotIn("does not refuse sends", flow)
         self.assertIn("approval_required", flow)  # an older runtime still answers this first; the agent must know how to continue
         self.assertIn("Runs directly", flow)  # current Mabar has no approval step for Flow commands
@@ -71,7 +71,7 @@ class PackageTests(unittest.TestCase):
         for name in ("mabar", "flow"):
             for stale in ("budget, grant", "authorized limits"):
                 self.assertNotIn(stale, self.skill(name).lower())
-        self.assertIn("follow the `flow` skill", self.skill("browser"))
+        self.assertIn("follow the `flow` skill", self.skill("control-chrome"))
 
     def test_product_skill_keeps_the_product_rules(self):
         product = self.skill("product")

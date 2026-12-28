@@ -1,6 +1,6 @@
 ---
 name: mabar
-description: Start here for any Mabar request that does not clearly belong to one of the other Mabar skills (browser, research, product, flow, video, edit).
+description: Start here for any Mabar request that does not clearly belong to one of the other Mabar skills (control-chrome, research, product, flow, video, edit).
 ---
 # Mabar
 
@@ -10,7 +10,7 @@ Load the skill that matches the user's goal:
 
 | Skill | For |
 | --- | --- |
-| `browser` | Control Chrome: open, read, click, type, upload, close tabs |
+| `control-chrome` | Control Chrome: open, read, click, type, upload, close tabs |
 | `research` | Research, and analyze a supplied video |
 | `product` | Stored product data and photos |
 | `flow` | Generate images and videos, Characters, Flow accounts |

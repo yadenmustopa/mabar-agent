@@ -8,7 +8,7 @@
       "name": "mabar",
       "source": "./plugins/mabar",
       "description": "Mabar video research, production, editing and browser workflows. Requires the Mabar runtime.",
-      "version": "0.2.0"
+      "version": "0.3.0"
     }
   ]
 }
