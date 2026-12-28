@@ -1,4 +1,8 @@
-# Research
+---
+name: research
+description: Research videos and winning patterns, and analyze or break down a supplied video (shots, timing, audio, on-screen text) with REA Video in Mabar.
+---
+# Research and video analysis
 
 Collect authorized data with source URL, publication platform, target platform(s), niche, language, market, objective, publication date and observation timestamp. Keep per-post metric snapshots and null for unknown. Compare comparable cohorts including non-winning videos; report sample size and limitations. Do not infer platform ranking algorithms or retention from narrative or impressions. Save reusable evidence and knowledge to the authenticated registry if available.
 
@@ -60,3 +64,9 @@ This conversion is local. Saving to the Research Library needs Mabar Desktop run
 2. `research source select`, then `research analysis create`, which gives the analysis id.
 3. `research analysis from-rea ... --analysis-id <id>` as above.
 4. `research analysis ingest --analysis-id <id> --request-file analysis.json`.
+
+## Understand a supplied video
+
+Use managed REA Video for shot detection, transcript, OCR, audio and visual evidence; use HyperFrames Measure for precise timing and geometry where supported. Start with VIDEO.md card/overview, then timeline and selected shot evidence. Separate measured, observed, inferred and unknown facts. Review actual visual evidence for uncertain shots. Narrative markers and emotional intensity are interpretations; retention requires measured audience data. Store original analysis and engine/config versions.
+
+To reproduce or adapt the video afterwards, use the `video` skill.
