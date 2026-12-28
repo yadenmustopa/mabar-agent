@@ -2,7 +2,7 @@
 
 Agent integration for Mabar: video research, reference replication, data-driven production, editing and rendering. The same skills for Claude Code and Codex; other agents may be supported later.
 
-**Status: integration preview (0.2.0), not a working standalone video engine.** Mabar Desktop/CLI and browser extension are separate, privately maintained products. The development MCP launch contract is documented, but installation, browser actions and concurrent agent sessions are not yet verified against a released runtime. No official runtime download URL has been supplied yet. This package does not download executables or enable browser control automatically.
+**Status: integration preview (0.3.0), not a working standalone video engine.** Mabar Desktop/CLI and browser extension are separate, privately maintained products. The development MCP launch contract is documented, but installation, browser actions and concurrent agent sessions are not yet verified against a released runtime. No official runtime download URL has been supplied yet. This package does not download executables or enable browser control automatically.
 
 ## Install with an AI agent
 
@@ -42,7 +42,7 @@ One skill per job. In Claude Code they appear as `/mabar:<name>`; an agent also 
 | Skill | For |
 | --- | --- |
 | `mabar` | entry point and shared rules |
-| `browser` | control Chrome: open, read, screenshot, click, type, scroll, upload, check downloads, close tabs |
+| `control-chrome` | Mabar Control Chrome: open, read, screenshot, click, type, scroll, upload, check downloads, close tabs |
 | `research` | research, and analyze a supplied video |
 | `product` | stored product data and photos |
 | `flow` | generate images and videos with Google Flow, Characters, accounts |
@@ -51,7 +51,7 @@ One skill per job. In Claude Code they appear as `/mabar:<name>`; an agent also 
 
 ## Mabar Control Chrome (browser control for any agent)
 
-Mabar Control Chrome connects your agent to your own Chrome: it lists your Chrome profiles and tabs, opens a page as a new tab, acts on the tab the agent names (read, screenshot, click, type, press a key, scroll, upload a file) and closes a tab when asked. It only connects; it does not own or lock tabs and it does not refuse an action because of what is on the page. **The agent decides which tab to touch and when to close it.** That is what the `browser` skill in this repository teaches every agent: remember the tabs you open, act only on your own tabs, close each one when it is no longer needed, never close a Flow tab that is making a video, and ask the user before a password, a payment, a deletion or anything that cannot be undone.
+Mabar Control Chrome connects your agent to your own Chrome: it lists your Chrome profiles and tabs, opens a page as a new tab, acts on the tab the agent names (read, screenshot, click, type, press a key, scroll, upload a file) and closes a tab when asked. It only connects; it does not own or lock tabs and it does not refuse an action because of what is on the page. **The agent decides which tab to touch and when to close it.** That is what the `control-chrome` skill in this repository teaches every agent: remember the tabs you open, act only on your own tabs, close each one when it is no longer needed, never close a Flow tab that is making a video, and ask the user before a password, a payment, a deletion or anything that cannot be undone.
 
 Developing from source (the released installer and a current Web Store build do not exist yet)? Follow [development setup](docs/development.md), verified on Linux.
 
@@ -59,7 +59,7 @@ It has three parts, and all three are needed:
 
 | Part | What it is | Where it comes from |
 | --- | --- | --- |
-| Skills | the instructions above (the `browser` skill, plus the other Mabar skills) | this repository, installed as the `mabar` plugin |
+| Skills | the instructions above (the `control-chrome` skill, plus the other Mabar skills) | this repository, installed as the `mabar` plugin |
 | Tools (MCP) | `mabar-agent mcp serve`, a local stdio server with 15 `browser_*` tools | the installed Mabar runtime (not bundled here) |
 | Chrome extension | the Mabar extension, loaded in each Chrome profile you want to control | the Mabar distribution (not bundled here) |
 
@@ -67,10 +67,10 @@ It has three parts, and all three are needed:
 
 - **Claude Code:** `claude plugin marketplace add yadenmustopa/mabar-agent`, then `claude plugin install mabar@mabar`.
 - **Codex:** `codex plugin marketplace add yadenmustopa/mabar-agent`, then install **Mabar** from the marketplace picker.
-- **Any other agent that reads `SKILL.md` skill folders:** copy the folders under `plugins/mabar/skills/` (at least `plugins/mabar/skills/browser/` for browser control) into that agent's skills directory. Rename them with a `mabar-` prefix if the agent already has skills with those names.
-- **An agent with no skill support:** paste the text of `plugins/mabar/skills/browser/SKILL.md` into the agent's standing instructions (for example its project instructions file).
+- **Any other agent that reads `SKILL.md` skill folders:** copy the folders under `plugins/mabar/skills/` (at least `plugins/mabar/skills/control-chrome/` for browser control) into that agent's skills directory. Rename them with a `mabar-` prefix if the agent already has skills with those names.
+- **An agent with no skill support:** paste the text of `plugins/mabar/skills/control-chrome/SKILL.md` into the agent's standing instructions (for example its project instructions file).
 
-Check that the agent now lists the `browser` skill. Installing the skills does not enable browser control by itself.
+Check that the agent now lists the `control-chrome` skill. Installing the skills does not enable browser control by itself.
 
 ### 2. Register the tools (MCP), only with your permission
 
@@ -96,7 +96,7 @@ Ask the agent to call `browser_tabs`. You should see your profile as connected, 
 
 ## Architecture
 
-Mabar CLI first; MCP for interactive browser control (it only connects the agent to Chrome; the agent decides which tab to use); shared skills for agent decisions, including `browser`, which closes the tabs the agent no longer needs. Mabar owns assets, jobs, authentication, account selection and registry. REA Video and HyperFrames are managed dependencies of Mabar, not separately installed agent plugins. No global hooks, API proxy or separate AI orchestrator.
+Mabar CLI first; MCP for interactive browser control (it only connects the agent to Chrome; the agent decides which tab to use); shared skills for agent decisions, including `control-chrome`, which closes the tabs the agent no longer needs. Mabar owns assets, jobs, authentication, account selection and registry. REA Video and HyperFrames are managed dependencies of Mabar, not separately installed agent plugins. No global hooks, API proxy or separate AI orchestrator.
 
 - [Runtime contract and release gates](docs/runtime-contract.md)
 - [Upstream references](docs/upstream.md)
