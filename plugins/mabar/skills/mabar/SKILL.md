@@ -14,4 +14,6 @@ Route by user goal and load only the relevant reference:
 - Generate media: references/generation.md. Google Flow (generation, Characters, switching accounts): references/flow.md.
 - Browser interaction: references/browser.md.
 
+Product data: never assume a product's size (`dimension`). Fill it only from what the user says or from a source you can show (label, packaging, official product page), and tell the user which. Do not estimate it from a photo, a category or a similar product. If there is no such source, leave it empty and ask.
+
 System first: use deterministic tools for measurements, filtering, job execution, polling, validation and storage. Agent handles interpretation, creative decisions and unresolved exceptions. Use compact results and retrieve evidence selectively. Never hide errors. Preserve project state, explicit user goal, provenance and permissions. Do not publish unless the user explicitly asked for it. Mabar does not limit credits; managing Flow accounts is your job (references/flow.md). CAPTCHA/MFA requires manual user action. Never expose credentials.
