@@ -6,6 +6,7 @@
 - Use an existing asset (the product's own photo, a clip, a video from elsewhere) as a shot when it meets the purpose; it is recorded with its checksum and never sent to Flow. `edit` works on a video from elsewhere.
 - Omni Flash with a reference video (path 2) is test first; until it passes a real test, replicate with a start frame (path 1) or R2V (path 3).
 - One Flow project serves one video (`video` and `flow` skills).
+- The `product` skill matches the product data the owner decided on 2026-12-31: name, SKU, description and a category from a fixed list. There is no size field any more; the size is seen in the main photo and is never estimated.
 
 ## 0.4.0
 
