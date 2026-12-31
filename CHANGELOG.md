@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.4.0
+
+- A Flow Character is created in the Flow page through Chrome, not over RPC. `mabar-agent flow character build` is switched off and refuses: the owner decided on 2026-12-31 that Characters are not created over RPC yet. The `flow` skill now says so in both places that used to send agents to the command, and drops `character binding verify`, which the CLI no longer has.
+
 ## 0.3.0
 
 - The browser skill is named `control-chrome`, after Mabar Control Chrome. Its tab rules are part of it; a current Mabar runtime also sends a short version of them when the MCP server connects, so they apply without the plugin.

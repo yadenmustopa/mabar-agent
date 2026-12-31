@@ -2,7 +2,7 @@
 
 Agent integration for Mabar: video research, reference replication, data-driven production, editing and rendering. The same skills for Claude Code and Codex; other agents may be supported later.
 
-**Status: integration preview (0.3.0), not a working standalone video engine.** Mabar Desktop/CLI and browser extension are separate, privately maintained products. The development MCP launch contract is documented, but installation, browser actions and concurrent agent sessions are not yet verified against a released runtime. No official runtime download URL has been supplied yet. This package does not download executables or enable browser control automatically.
+**Status: integration preview (0.4.0), not a working standalone video engine.** Mabar Desktop/CLI and browser extension are separate, privately maintained products. The development MCP launch contract is documented, but installation, browser actions and concurrent agent sessions are not yet verified against a released runtime. No official runtime download URL has been supplied yet. This package does not download executables or enable browser control automatically.
 
 ## Install with an AI agent
 
