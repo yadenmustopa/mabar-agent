@@ -73,6 +73,16 @@ class PackageTests(unittest.TestCase):
                 self.assertNotIn(stale, self.skill(name).lower())
         self.assertIn("follow the `flow` skill", self.skill("control-chrome"))
 
+    def test_video_skill_has_the_four_goals_and_one_project_per_video(self):
+        video = self.skill("video")
+        for needle in ("`research`", "`replicate`", "`create`", "`edit`", "\"source\": \"asset\"", "test first",
+                       "One Flow project serves one video", "timeline production route"):
+            self.assertIn(needle, video)
+        for stale in ("adapt (only", "recommend (no production", "budget before executing", "locked elements"):
+            self.assertNotIn(stale, video)
+        self.assertIn("One Flow project serves one video", self.skill("flow"))
+        self.assertNotIn("adapt, create", self.skill("mabar"))
+
     def test_product_skill_keeps_the_product_rules(self):
         product = self.skill("product")
         for needle in ("product-reference photos", "never assume a product's size", "PATH_OUTSIDE_WORKSPACE", "data.workspace_roots"):

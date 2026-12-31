@@ -46,7 +46,7 @@ One skill per job. In Claude Code they appear as `/mabar:<name>`; an agent also 
 | `research` | research, and analyze a supplied video |
 | `product` | stored product data and photos |
 | `flow` | generate images and videos with Google Flow, Characters, accounts |
-| `video` | plan and make a video (replicate, adapt, create) |
+| `video` | plan and make a video (replicate, create, edit) |
 | `edit` | edit and render with HyperFrames |
 
 ## Mabar Control Chrome (browser control for any agent)

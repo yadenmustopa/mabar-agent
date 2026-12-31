@@ -18,6 +18,7 @@ Use this reference for Flow routing and account choices. The installed CLI is th
 
 ## 2. Before you send
 
+- **One Flow project serves one video.** Never reuse a Flow project from another video and never mix videos in one. Mabar records the account and Flow project of every attempt but does not check this for you.
 - Run `flow capabilities --account <email>` to see which models, modes, durations and aspect ratios that account can really do. Names are not capabilities.
 - Name the mode explicitly (for example `text_to_video`, `start_frame_to_video`, `reference_to_video`), give every reference a role, and name model, duration and aspect ratio. Check a request file first with `flow validate-request`, which sends nothing.
 - Credits are not a limit Mabar enforces and you do not need to ask the user for a budget. Read the balance (`flow credits get --account <email> --project-id <Flow project id>`; without a Flow project the balance cannot be read) to choose an account, not to ask permission. Tell the user which account you used. The cost Mabar records for an attempt is the balance before minus the balance after, so treat it as an upper bound: it also holds anything spent on that account outside Mabar's records. It is recorded only when no other send from the same account overlapped; a missing cost means unknown, not zero.
