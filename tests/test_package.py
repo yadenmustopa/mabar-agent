@@ -20,7 +20,7 @@ class PackageTests(unittest.TestCase):
             for host in ("claude", "codex"):
                 manifest = json.loads((root / f".{host}-plugin/plugin.json").read_text())
                 self.assertEqual(manifest["name"], entry["name"])
-                self.assertEqual(manifest["version"], "0.3.0")
+                self.assertEqual(manifest["version"], "0.4.0")
             self.assertTrue((root / "skills/mabar/SKILL.md").exists())
     def test_one_english_named_skill_per_job(self):
         folders = sorted(p.name for p in (ROOT / "plugins/mabar/skills").iterdir())
@@ -57,7 +57,7 @@ class PackageTests(unittest.TestCase):
     def test_flow_skill_is_routed(self):
         flow = self.skill("flow")
         for needle in ("mabar-agent flow", "browser_open_profile", "flow credits get", "flow capabilities", "flow validate-request",
-                       "accounts list", "flow character build", "character binding verify", "R2V", "follow the `control-chrome` skill"):
+                       "accounts list", "flow character build` is switched off", "Characters menu", "R2V", "follow the `control-chrome` skill"):
             self.assertIn(needle, flow)
         self.assertIn("not a limit Mabar enforces", flow)  # credits are not a Mabar limit
         self.assertIn("the CLI still rejects a request that is not valid", flow)  # not every send is accepted

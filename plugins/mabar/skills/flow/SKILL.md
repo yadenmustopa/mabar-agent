@@ -31,7 +31,7 @@ Use the account and project the user named. If the user named none, choose yours
 3. **Keep the work the same.** The Mabar project (script, shot list, references) does not change; only the Flow account and project do. On the new account:
    - create or select a Flow project (`flow project create` / `select`);
    - bring the references over from Mabar storage: download them from the old account first if they live only there, then upload to the new project (`flow assets download`, `flow assets upload`). The CLI has no direct account-to-account copy, so go through Mabar storage;
-   - build the Characters again for the new account and project (`flow character build`) and verify them (`character binding verify`). A Character entity belongs to one account and one project; never reuse an entity id elsewhere;
+   - build the Characters again for the new account and project in the Flow page through Chrome, as section 4 describes. A Character entity belongs to one account and one project; never reuse an entity id elsewhere;
    - reuse the same prompts, the same reference roles, the same model and the same voice settings from Mabar.
 4. **Regenerate only the shots that are not accepted yet.** Accepted shots stay.
 5. **Check continuity at the switch.** Compare the first shot from the new account with an accepted one (face, outfit, voice, look). If it drifts, say so and fix it or ask the user before continuing.
@@ -43,7 +43,7 @@ Running out of credits is a normal reason to continue on another account the use
 
 A Flow Character needs: name, character info, a portrait (clear, waist up, sharp face, natural skin), a body reference in four views (front, back, left, right) whose face matches the portrait, a voice preset and the matching customize-performance text. Take the voice choice from Mabar's voice tools; do not guess it.
 
-- Build it with `mabar-agent flow character build` for the target account and project. If the CLI is unavailable for this step and the fallback conditions in section 1 hold, create it in the Flow page through Chrome (menu Characters in the target project) with the same data, then verify it through the CLI.
+- Build it in the Flow page through Chrome, following the `control-chrome` skill: open the target project, pick the Characters menu, then fill in the same data. This is the only way for now, not a fallback: `mabar-agent flow character build` is switched off and refuses, because the owner decided on 2026-12-31 that Characters are not created over RPC yet. Mabar keeps no record of the result, so read the character back in the Flow page when you need its id.
 - A Character is a reference for image generation, and for video only in reference-to-video (R2V). It cannot be used as a start or end frame.
 - Use the Mabar Character records as the source: portrait and body belong to the Character, not to a Flow account.
 
