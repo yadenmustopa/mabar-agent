@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- The `video` skill follows the four goals the owner decided on 2026-12-31: `research`, `replicate`, `create` and `edit`. Adapting is replicating with the replaced parts listed in the brief; recommending, reviewing, repairing and delivering are steps inside those routes; publishing waits until upload is wired. There is no budget and no locked scope.
+- Use an existing asset (the product's own photo, a clip, a video from elsewhere) as a shot when it meets the purpose; it is recorded with its checksum and never sent to Flow. `edit` works on a video from elsewhere.
+- Omni Flash with a reference video (path 2) is test first; until it passes a real test, replicate with a start frame (path 1) or R2V (path 3).
+- One Flow project serves one video (`video` and `flow` skills).
+
 ## 0.4.0
 
 - A Flow Character is created in the Flow page through Chrome, not over RPC. `mabar-agent flow character build` is switched off and refuses: the owner decided on 2026-12-31 that Characters are not created over RPC yet. The `flow` skill now says so in both places that used to send agents to the command, and drops `character binding verify`, which the CLI no longer has.
