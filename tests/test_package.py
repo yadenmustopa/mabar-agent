@@ -85,8 +85,10 @@ class PackageTests(unittest.TestCase):
 
     def test_product_skill_keeps_the_product_rules(self):
         product = self.skill("product")
-        for needle in ("product-reference photos", "never assume a product's size", "PATH_OUTSIDE_WORKSPACE", "data.workspace_roots"):
+        for needle in ("product-reference photos", "never assume a product's size", "PATH_OUTSIDE_WORKSPACE", "data.workspace_roots",
+                       "Skincare, Perawatan Tubuh, Parfum, Pakaian, Makanan dan Minuman, Lainnya"):
             self.assertIn(needle, product)
+        self.assertNotIn("(`dimension`)", product)
 
     def test_skills_are_public_safe(self):
         for name in self.SKILLS:
